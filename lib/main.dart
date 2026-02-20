@@ -1,7 +1,10 @@
+import 'dart:io';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const Appiadas());
+  runApp(Appiadas());
 }
 
 class Appiadas extends StatelessWidget {
@@ -29,11 +32,32 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+
+  final List<String> _jokes = [
+    "Piada 1",
+    "Piada 2",
+    "Piada 3",
+    "Piada 4"
+  ];
+
+  String _jokerSelected = "Aqui será exibida a piada";
+
+  void _tellJoker(){
+
+    setState(() {
+      
+      var numberSelected = Random().nextInt(_jokes.length);
+      _jokerSelected = _jokes[numberSelected];
+    });
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
 
-      appBar: AppBar(title: Text("Appiadas")),
+      //appBar: AppBar(title: Text("Appiadas")),
 
       body: Container(
 
@@ -46,10 +70,30 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ),
 
+
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: [],
+
+          children: [
+            Text(
+              
+              _jokerSelected,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontStyle: FontStyle.italic,
+                fontWeight: FontWeight.bold,
+                color: Colors.deepOrangeAccent
+              ),
+            ),
+
+            SizedBox(height: 24,),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(onPressed: _tellJoker, child: Text("Nova piada!")),
+            )
+          ],
         ),
       ),
     );
